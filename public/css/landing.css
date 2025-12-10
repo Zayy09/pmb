@@ -1,0 +1,453 @@
+/* Font */
+body{
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: #0f172a;
+    background: #f9fafb;
+}
+
+/* Container */
+.container{
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ======= HERO FULL ======= */
+.hero-full{
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+
+    background-image: url('/images/bg-itsk.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay{
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+}
+
+.hero-inner{
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 30px;
+    color: white;
+}
+
+/* Hero Left */
+.hero-title{
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.hero-sub{
+    margin: 12px 0 20px;
+    font-size: 16px;
+    max-width: 500px;
+}
+
+/* CTA */
+.btn{
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.btn-primary{
+    background: #10b981;
+    color: white;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+.btn-outline{
+    border: 1px solid rgba(255,255,255,0.8);
+    color: white;
+}
+
+/* ===== Button floating effect ===== */
+.btn {
+  display:inline-block;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight:700;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition: transform .22s cubic-bezier(.2,.9,.3,1), box-shadow .22s ease, opacity .18s ease;
+  will-change: transform, box-shadow;
+}
+
+/* class utama untuk tombol mengambang */
+.btn-floating {
+  /* default shadow */
+  box-shadow: 0 8px 18px rgba(2,6,23,0.08);
+}
+
+/* hover -> mengambang sedikit ke atas + shadow lebih besar */
+.btn-floating:hover,
+.btn-floating:focus {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 20px 40px rgba(16,185,129,0.14);
+  outline: none;
+  z-index: 3;
+  animation: floatUp .6s ease; /* subtle single float animation */
+}
+
+/* active (saat ditekan) -> memberi feedback tekan */
+.btn-floating:active {
+  transform: translateY(2px) scale(.99);
+  box-shadow: 0 6px 14px rgba(2,6,23,0.10);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+
+/* subtle float animation on hover */
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.01); }
+  100% { transform: translateY(-4px) scale(1.01); }
+}
+
+/* optional focus ring for accessibility */
+.btn-floating:focus-visible {
+  box-shadow: 0 0 0 6px rgba(16,185,129,0.12), 0 20px 40px rgba(16,185,129,0.12);
+}
+
+/* small button variant */
+.btn-sm.btn-floating { padding:8px 12px; border-radius:8px; }
+
+/* for outline buttons keep their colors */
+.btn-outline.btn-floating:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 18px 36px rgba(2,6,23,0.08);
+}
+
+/* ripple */
+.btn .ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: rgba(255,255,255,0.35); /* white ripple for dark buttons */
+  animation: ripple .6s linear;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+@keyframes ripple {
+  to { transform: scale(2.8); opacity: 0; }
+}
+/* if button is light (white), use subtle dark ripple */
+.btn.btn-light .ripple {
+  background: rgba(0,0,0,0.08);
+  mix-blend-mode: normal;
+}
+
+
+/* Right Card */
+.quick-card{
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    color: #0f172a;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+}
+
+/* ===== PROGRAM STUDI ===== */
+.section{
+    padding: 60px 0;
+}
+
+.section-title{
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.program-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.program-card{
+    background: white;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.prodi-img{
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+
+.pendaftaran-section {
+    padding: 80px 0;
+    background: #f7faff;
+}
+
+.form-title {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 700;
+    color: #b40000;
+}
+
+.form-sub {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+/* Progress Bar */
+.progress-container {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.progress-bar {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: #b40000;
+    z-index: 1;
+    transition: 0.4s ease;
+}
+
+.progress-step {
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 60px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.step-active {
+    background: #b40000;
+    color: white;
+}
+
+
+/* Tombol Kembali – Outline Merah Gelap */
+.btn-outline {
+    border: 2px solid #8b0000;     /* merah gelap */
+    color: #8b0000;
+    font-weight: 600;
+}
+
+.btn-outline:hover {
+    background: #8b0000;
+    color: white;
+}
+
+
+/* FORM STEP */
+.form-step {
+    display: none;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.1);
+}
+
+.form-step.step-active {
+    display: block;
+}
+
+/* INPUT */
+.form-input {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 2px solid #ccc;
+    transition: 0.3s;
+}
+
+.form-input:focus {
+    border-color: #b40000;
+    box-shadow: 0 0 8px rgba(180,0,0,0.4);
+}
+
+/* Buttons */
+.step-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+/* Animations */
+.animate-fade {
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+}
+
+.animate-slide {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUp 0.8s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .hero-inner{
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+
+/* Animation Fade */
+.animate-fade {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animation Slide */
+.animate-slide {
+    opacity: 0;
+    transform: translateX(40px);
+    animation: slideIn 0.9s ease forwards;
+}
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* HELP SECTION */
+.help-section {
+    background: #f5f8ff;
+    padding: 70px 0;
+}
+
+.help-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.help-title {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.help-title span {
+    color: #b30000;
+}
+
+.help-form input,
+.help-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* CONTACT SECTION */
+.contact-section {
+    background: #8b0000;
+    color: white;
+    padding: 60px 0;
+}
+
+.contact-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.contact-title {
+    font-size: 28px;
+    color: #ffd700;
+}
+
+.contact-list li {
+    margin: 10px 0;
+}
+
+.contact-socials a {
+    margin-right: 10px;
+    font-size: 24px;
+    color: white;
+}
+
+.map-section {
+    padding: 60px 20px;
+    background: #fafafa; /* bisa diganti sesuai tema */
+    text-align: center;
+}
+
+.map-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.map-wrapper {
+    width: 100%;
+    max-width: 400px;      /* kecilkan CARD */
+    margin: 0 auto;
+    padding: 18px;          /* card ada ruang */
+    background: white;      /* card terlihat */
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.map-wrapper iframe {
+    width: 100%;
+    height: 180px;         /* kecilkan MAP */
+    border: none;
+    border-radius: 10px;
+}
+
+
+.map-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
